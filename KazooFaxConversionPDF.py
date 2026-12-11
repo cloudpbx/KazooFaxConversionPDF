@@ -57,8 +57,7 @@ def file_w(date, fileName, fileType):
 def conversionToPDF(fullAdrFile, fileName):
     local = '/tmp/fax_temp'
     conAdrFile = '%s/%s.pdf' % (local, fileName)
-    comm = 'convert -density 300 -quality 100 %s %s' % (fullAdrFile, conAdrFile)
-    proc = Popen(comm, shell=True, stdout=PIPE, stderr=PIPE)
+    proc = Popen(['convert', '-density', '300', '-quality', '100', fullAdrFile, conAdrFile], stdout=PIPE, stderr=PIPE)
     proc.wait()
     return conAdrFile
 
